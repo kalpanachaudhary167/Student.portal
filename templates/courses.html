@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <h1>Available Courses</h1>
+    <div class="row my-4">
+        <div class="col-md-8">
+            <form method="GET" class="d-flex">
+                <input type="text" name="search" class="form-control me-2" placeholder="Search courses..." value="{{ request.args.get('search', '') }}">
+                <button class="btn btn-primary" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+    {% for course in courses %}
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ course.course_code }}: {{ course.course_name }}</h5>
+                    <p class="text-muted">{{ course.instructor }} | {{ course.credits }} Credits</p>
+                    <p>{{ course.description }}</p>
+                    {% if current_user %}
+                    <form method="POST" action="{{ url_for('enroll_course', course_id=course.id) }}">
+                        <button type="submit" class="btn btn-primary">Enroll</button>
+                    </form>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Login to Enroll</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+</div>
+{% endblock %}

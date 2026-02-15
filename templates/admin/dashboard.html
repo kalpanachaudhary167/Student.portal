@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <h1>Admin Dashboard</h1>
+    <div class="row g-4 my-4">
+        <div class="col-md-3"><div class="card bg-primary text-white"><div class="card-body"><h3>{{ stats.students }}</h3><p>Students</p></div></div></div>
+        <div class="col-md-3"><div class="card bg-success text-white"><div class="card-body"><h3>{{ stats.courses }}</h3><p>Courses</p></div></div></div>
+        <div class="col-md-3"><div class="card bg-info text-white"><div class="card-body"><h3>{{ stats.enrollments }}</h3><p>Enrollments</p></div></div></div>
+        <div class="col-md-3"><div class="card bg-warning text-white"><div class="card-body"><h3>{{ stats.assignments }}</h3><p>Assignments</p></div></div></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Recent Students</h3>
+            <ul class="list-group">
+            {% for student in recent_students %}
+                <li class="list-group-item">{{ student.full_name }} ({{ student.student_id }})</li>
+            {% endfor %}
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h3>Quick Actions</h3>
+            <a href="{{ url_for('manage_courses') }}" class="btn btn-primary mb-2 d-block">Manage Courses</a>
+            <a href="{{ url_for('manage_students') }}" class="btn btn-secondary d-block">View Students</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

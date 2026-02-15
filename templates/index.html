@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Home - {{ site_name }}{% endblock %}
+{% block content %}
+<section class="hero bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold">Welcome to Student Portal</h1>
+                <p class="lead">Your gateway to academic excellence. Manage courses, track grades, and stay connected.</p>
+                {% if not current_user %}
+                <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-2">Get Started</a>
+                <a href="{{ url_for('courses') }}" class="btn btn-outline-light btn-lg">View Courses</a>
+                {% else %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg">Go to Dashboard</a>
+                {% endif %}
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="bi bi-book display-1"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="bi bi-people-fill text-primary" style="font-size: 3rem;"></i>
+                        <h3 class="mt-3">{{ total_students }}+</h3>
+                        <p class="text-muted">Students Enrolled</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="bi bi-book-fill text-success" style="font-size: 3rem;"></i>
+                        <h3 class="mt-3">{{ total_courses }}+</h3>
+                        <p class="text-muted">Courses Available</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="bi bi-award-fill text-warning" style="font-size: 3rem;"></i>
+                        <h3 class="mt-3">Excellence</h3>
+                        <p class="text-muted">Quality Education</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-center mb-4">Why Choose Us?</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                    <strong>Easy Course Management</strong>
+                    <p>Browse, enroll, and manage your courses effortlessly</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                    <strong>Track Your Progress</strong>
+                    <p>Monitor grades, assignments, and academic performance</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                    <strong>24/7 Access</strong>
+                    <p>Access your portal anytime, anywhere</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                    <strong>Secure Platform</strong>
+                    <p>Your data is protected with industry-standard security</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

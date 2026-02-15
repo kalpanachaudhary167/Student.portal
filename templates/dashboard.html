@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <h1>Welcome, {{ user.full_name }}!</h1>
+    <p class="text-muted">Student ID: {{ user.student_id }}</p>
+    
+    <div class="row g-4 my-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body"><h3>{{ stats.total_courses }}</h3><p>Total Courses</p></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body"><h3>{{ stats.completed_courses }}</h3><p>Completed</p></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body"><h3>{{ stats.total_credits }}</h3><p>Total Credits</p></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body"><h3>{{ stats.gpa }}</h3><p>GPA</p></div>
+            </div>
+        </div>
+    </div>
+    
+    <h3>My Courses</h3>
+    {% if enrollments %}
+    <div class="table-responsive">
+        <table class="table">
+            <thead><tr><th>Course Code</th><th>Course Name</th><th>Instructor</th><th>Credits</th><th>Grade</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for e in enrollments %}
+            <tr>
+                <td>{{ e.course.course_code }}</td>
+                <td>{{ e.course.course_name }}</td>
+                <td>{{ e.course.instructor }}</td>
+                <td>{{ e.course.credits }}</td>
+                <td>{% if e.grade %}<span class="badge bg-success">{{ e.grade }}</span>{% else %}-{% endif %}</td>
+                <td>
+                    {% if e.status == 'enrolled' %}
+                    <form method="POST" action="{{ url_for('drop_course', enrollment_id=e.id) }}" class="d-inline">
+                        <button class="btn btn-sm btn-danger" onclick="return confirm('Drop this course?')">Drop</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted">No courses enrolled yet. <a href="{{ url_for('courses') }}">Browse courses</a></p>
+    {% endif %}
+</div>
+{% endblock %}

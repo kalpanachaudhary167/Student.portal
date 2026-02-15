@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <h1>Submit Assignment</h1>
+    <p>Course: {{ course.course_name }}</p>
+    <form method="POST">
+        <div class="mb-3"><label>Title</label><input type="text" class="form-control" name="title" required></div>
+        <div class="mb-3"><label>Description</label><textarea class="form-control" name="description" rows="5" required></textarea></div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

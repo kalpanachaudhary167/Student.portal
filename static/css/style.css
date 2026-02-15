@@ -1,0 +1,9 @@
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+.hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)}
+.navbar-brand{font-size:1.5rem;font-weight:bold}
+.card{border:none;border-radius:10px;transition:transform .3s ease}
+.card:hover{transform:translateY(-5px)}
+.feature-box{padding:1rem;background:#f8f9fa;border-radius:8px;margin-bottom:1rem}
+table{margin-top:1rem}
+.stat-card{text-align:center;padding:2rem}
